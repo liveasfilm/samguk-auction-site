@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3ead8" />
+  <title>개인정보처리방침 — 낙찰 아니면 적군</title>
+    <style>
+    :root {
+      --bg: #f3ead8;
+      --bg-deep: #eadec6;
+      --paper: #faf4e6;
+      --paper-soft: #f6eedc;
+      --ink: #241a14;
+      --ink-muted: #5c4a38;
+      --ink-soft: #7d6b57;
+      --seal: #b3261a;
+      --seal-dark: #8e1c13;
+      --jade: #1f6b53;
+      --gold: #8c4d0e;
+      --border: #d2c0a1;
+      --border-strong: #bfa06c;
+      --shadow: 0 8px 28px rgba(48, 32, 16, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 90% 35% at 50% 0%, rgba(184, 134, 53, 0.14) 0%, rgba(243, 234, 216, 0) 70%),
+        linear-gradient(180deg, #eee4ce 0%, var(--bg) 36%, var(--bg-deep) 100%);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Yu Gothic', 'Segoe UI', sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--jade);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--seal);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(243, 234, 216, 0.92);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      background: var(--seal);
+      color: #fffaf0;
+      font-family: 'Noto Serif KR', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', serif;
+      font-size: 14px;
+      font-weight: 900;
+      border: 1.5px solid var(--seal-dark);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 250, 240, 0.35), 0 2px 6px rgba(179, 38, 26, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Noto Serif KR', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', serif;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1.25px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--seal);
+      color: var(--seal);
+    }
+    .lang-btn.active {
+      background: var(--seal);
+      border-color: var(--seal-dark);
+      color: #fffdf8;
+      box-shadow: 0 2px 8px rgba(179, 38, 26, 0.24);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #fcf7eb 0%, var(--paper) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 28px 26px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(191, 160, 108, 0.38);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--seal);
+      background: rgba(179, 38, 26, 0.08);
+      border: 1px solid rgba(179, 38, 26, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: 'Noto Serif KR', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', serif;
+      font-size: clamp(24px, 4.2vw, 34px);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 16px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .meta-row strong {
+      color: var(--ink);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .summary-card {
+      background: var(--paper);
+      border: 1.25px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+
+    .summary-card h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .doc-section {
+      background: var(--paper);
+      border: 1.25px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 12px rgba(48, 32, 16, 0.04);
+    }
+
+    .doc-section h2 {
+      margin: 0 0 12px;
+      font-family: 'Noto Serif KR', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', serif;
+      font-size: 19px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: var(--seal);
+      color: #fffdf8;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .doc-section p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .doc-section p:last-child { margin-bottom: 0; }
+
+    .doc-section ul {
+      margin: 8px 0 10px;
+      padding-left: 20px;
+    }
+    .doc-section li {
+      margin-bottom: 7px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .doc-section li strong {
+      color: #1a120d;
+    }
+
+    .callout {
+      background: var(--paper-soft);
+      border-left: 3.5px solid var(--seal);
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding: 14px 16px;
+      background: var(--paper-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.25px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover {
+      border-color: var(--seal);
+      color: var(--seal);
+      background: #fff9ec;
+    }
+    .nav-pill.primary {
+      background: var(--seal);
+      border-color: var(--seal-dark);
+      color: #fffdf8;
+    }
+    .nav-pill.primary:hover {
+      background: var(--seal-dark);
+      color: #fffdf8;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 20px 18px; }
+      .doc-section { padding: 18px 16px; }
+      .topbar-inner { padding: 10px 14px; }
+    }
+
+    @media print {
+      .topbar, .footer-links { display: none; }
+      body { background: #fff; }
+      .hero, .doc-section, .summary-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" id="brand-home" href="./">
+        <span class="seal-stamp" aria-hidden="true">印</span>
+        <span class="brand-title" id="brand-name">낙찰 아니면 적군</span>
+      </a>
+      <nav class="lang-bar" aria-label="Language selector">
+        <button class="lang-btn" data-lang="ko" type="button">한국어</button>
+        <button class="lang-btn" data-lang="zh-Hans" type="button">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant" type="button">繁體中文</button>
+        <button class="lang-btn" data-lang="en" type="button">English</button>
+        <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="policy-root"></main>
+
+  <script>
+    (function () {
+      const SUPPORTED = ['ko', 'zh-Hans', 'zh-Hant', 'en', 'ja'];
+
+      const CONTENT = {
+        ko: {
+          htmlLang: 'ko',
+          pageTitle: '개인정보처리방침 — 낙찰 아니면 적군',
+          brandName: '낙찰 아니면 적군',
+          kicker: 'PRIVACY POLICY · 개인정보처리방침',
+          h1: '개인정보처리방침',
+          subtitle: '개발사 liveasfilm이 제공하는 「낙찰 아니면 적군」(삼국지 경매) 모바일 앱 및 웹 서비스의 개인정보 처리 기준을 안내합니다.',
+          meta: [
+            ['시행일', '2026-12-08'],
+            ['개발사', 'liveasfilm'],
+            ['앱 ID', 'com.liveasfilm.samgukauction'],
+            ['문의', 'liveasfilm@gmail.com']
+          ],
+          highlights: [
+            ['계정 가입 없음', '별도의 회원가입이나 이메일·전화번호 수집 없이 바로 플레이할 수 있으며 오프라인에서도 핵심 게임을 즐길 수 있습니다.'],
+            ['최소한의 랭킹 정보', '온라인 리더보드 등록 시 익명 랜덤 ID, 직접 입력한 닉네임, 웨이브·점수 기록만 저장됩니다.'],
+            ['투명한 광고 및 추적 제어', 'iOS ATT 동의 여부에 따라 맞춤형 또는 비맞춤형 광고를 제공하며, 승상의 인장 구매 시 전면 광고가 영구 제거됩니다.']
+          ],
+          sections: [
+            {
+              title: '수집하는 정보 및 이용 목적',
+              intro: '본 게임은 별도의 회원 계정을 요구하지 않으며, 서비스 제공에 필요한 최소한의 데이터만 처리합니다.',
+              bullets: [
+                '<strong>온라인 리더보드 정보(선택):</strong> 랭킹 등록 시 무작위로 생성된 익명 식별자(<code>playerId</code>), 사용자가 직접 지정한 표시 닉네임, 출정 점수·웨이브·편성 요약 기록을 수집하여 주간/전체 순위를 표시합니다.',
+                '<strong>게임 진행 데이터(로컬 및 iCloud):</strong> 해금 장수, 도감, 명성, 설정 및 구매 복원 상태는 기기 내 저장소(localStorage)에 저장됩니다. iOS 기기에서는 사용자의 iCloud 설정에 따라 Apple iCloud Key-Value Store(<code>NSUbiquitousKeyValueStore</code>)로 자동 백업될 수 있으며, 개발사는 사용자의 iCloud 계정에 접근할 수 없습니다.',
+                '<strong>광고 제공 데이터(Google AdMob):</strong> 선택형 보상형 동영상 광고(배수의 진 부활, 강화 재추첨, 경매 첩보/재입찰, 품목 지명) 및 조건부 판 종료 전면 광고 제공을 위해 Google AdMob SDK가 사용됩니다. iOS에서는 Apple App Tracking Transparency(ATT) 권한을 요청하며, 허용 시 IDFA를 포함한 맞춤형 광고가, 거부 시 비맞춤형 광고가 제공됩니다. 전면 광고는 첫 3판 및 첫 15분 동안 노출되지 않으며, 보상형 광고 시청 시 해당 판에서 면제됩니다.',
+                '<strong>인앱 결제 정보:</strong> 「승상의 인장」(<code>com.samguk.adfree_pass</code>) 및 「초한 출정 스타터팩」(<code>com.samguk.starter_pack</code>) 등 비소모성 인앱 결제는 Apple App Store(StoreKit) 또는 Google Play 결제를 통해 처리됩니다. 개발사는 신용카드·계좌 등 결제 수단 정보를 수집하거나 보관하지 않습니다.'
+              ]
+            },
+            {
+              title: '제3자 서비스 및 국외 이전 안내',
+              intro: '안정적인 게임 서비스와 랭킹·광고 운영을 위해 아래의 신뢰할 수 있는 제3자 인프라를 사용합니다. 각 서비스의 개인정보 처리방침이 별도로 적용됩니다.',
+              bullets: [
+                '<strong>Google AdMob (Google LLC):</strong> 광고 송출, 성과 측정 및 부정 클릭 방지 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a> · <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob 정책</a>)',
+                '<strong>Vercel Inc. &amp; Upstash Inc.:</strong> 웹 앱 호스팅 및 온라인 리더보드(Redis) 서버 운영 (<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel 정책</a> · <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash 정책</a>)',
+                '<strong>Apple Inc. (iCloud / StoreKit) &amp; Google Play:</strong> 기기 간 진행 백업 및 인앱 결제 처리 (<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 개인정보처리방침</a>)'
+              ]
+            },
+            {
+              title: '보관 기간 및 데이터 삭제 요청',
+              intro: '이용자는 언제든지 자신의 데이터를 삭제하거나 삭제를 요청할 수 있습니다.',
+              bullets: [
+                '<strong>기기 로컬 데이터:</strong> 앱을 삭제하거나 브라우저 저장소를 초기화하면 즉시 삭제됩니다.',
+                '<strong>iCloud 백업 데이터:</strong> iOS [설정] &gt; [Apple ID] &gt; [iCloud]에서 본 앱의 동기화를 해제하거나 저장 공간을 관리할 수 있습니다.',
+                '<strong>주간 리더보드 기록:</strong> 생성 후 21일이 지나면 서버에서 자동으로 만료·삭제됩니다.',
+                '<strong>전체 리더보드 삭제 요청:</strong> 표시 닉네임(및 가능할 경우 익명 ID)을 기재하여 <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a>으로 요청하시면 확인 후 영업일 기준 7일 이내에 영구 삭제합니다.'
+              ]
+            },
+            {
+              title: '이용자의 권리 및 광고 추적 거부 방법',
+              bullets: [
+                '<strong>iOS 추적 제한:</strong> [설정] &gt; [개인정보 보호 및 보안] &gt; [추적]에서 「낙찰 아니면 적군」의 추적 허용을 언제든지 철회할 수 있습니다.',
+                '<strong>Android 광고 ID 재설정/삭제:</strong> [설정] &gt; [Google] &gt; [광고]에서 광고 ID를 재설정하거나 삭제할 수 있습니다.',
+                '<strong>오프라인 플레이:</strong> 네트워크를 연결하지 않아도 온라인 리더보드를 제외한 모든 싱글플레이 콘텐츠를 정상적으로 이용할 수 있습니다.'
+              ]
+            },
+            {
+              title: '아동의 개인정보 보호',
+              intro: '본 게임은 만 12세 이상 이용 등급의 역사 전략 게임이며, 만 13세 미만(대한민국 기준 만 14세 미만) 아동의 개인정보를 의도적으로 수집하지 않습니다. 보호자가 아동의 정보가 리더보드 등에 등록되었음을 확인한 경우 <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a>으로 연락해 주시면 지체 없이 삭제 조치하겠습니다.'
+            },
+            {
+              title: '방침 변경 및 문의처',
+              intro: '법령 또는 서비스 기능 변경에 따라 본 개인정보처리방침이 개정될 수 있으며, 변경 시 본 페이지 상단의 시행일을 갱신하여 고지합니다.',
+              contact: true,
+              contactLabels: ['개발사', '문의 이메일', '웹사이트', '시행일']
+            }
+          ],
+          navSupport: '고객지원 및 FAQ',
+          navGame: '게임으로 돌아가기',
+          copyright: '© 2026 liveasfilm. All rights reserved.'
+        },
+
+        'zh-Hans': {
+          htmlLang: 'zh-Hans',
+          pageTitle: '隐私政策 — 拍下即友军',
+          brandName: '拍下即友军',
+          kicker: 'PRIVACY POLICY · 隐私政策',
+          h1: '隐私政策',
+          subtitle: '本政策说明开发者 liveasfilm 提供的《拍下即友军》（三国拍卖）移动应用与网页版如何处理及保护您的信息。',
+          meta: [
+            ['生效日期', '2026-12-08'],
+            ['开发者', 'liveasfilm'],
+            ['应用包名', 'com.liveasfilm.samgukauction'],
+            ['联系邮箱', 'liveasfilm@gmail.com']
+          ],
+          highlights: [
+            ['无需注册账号', '无需登录账号，不收集真实姓名、手机号或电子邮箱，核心单机玩法完全支持离线体验。'],
+            ['极简排行榜数据', '仅在您主动提交在线排行榜时存储匿名随机 ID、自定义昵称及波次/分数战绩。'],
+            ['透明广告与追踪控制', '严格遵循 Apple ATT 授权；拒绝追踪仅展示非个性化广告，购买《丞相之印》可永久免除插屏广告。']
+          ],
+          sections: [
+            {
+              title: '我们收集的信息及用途',
+              intro: '本游戏不强制注册账号，仅在提供排行榜、云备份、广告与内购功能时处理必要数据。',
+              bullets: [
+                '<strong>在线排行榜数据（可选）：</strong>提交战绩时会保存系统生成的匿名随机标识符（<code>playerId</code>）、您自选的展示昵称及单局分数/波次统计，仅用于展示周榜与总榜排名。',
+                '<strong>游戏存档与云同步：</strong>武将解锁、图鉴、声望与设置保存在本地设备存储中；在 iOS 设备上会通过 Apple iCloud 键值存储（<code>NSUbiquitousKeyValueStore</code>）自动同步进度，开发者无法访问您的 iCloud 个人账户。',
+                '<strong>广告服务（Google AdMob 与 ATT）：</strong>游戏包含可选激励视频广告（背水一战复活、强化重随、拍卖情报/重随、指定拍品）及条件触发的局末插屏广告（前 3 局及前 15 分钟内永不展示，观看激励广告后本局免除）。iOS 端会通过 App Tracking Transparency（ATT）请求授权，拒绝后仅展示非个性化广告。',
+                '<strong>应用内购买：</strong>《丞相之印》（<code>com.samguk.adfree_pass</code>）与《初汉出征新手包》（<code>com.samguk.starter_pack</code>）等非消耗型内购完全由 Apple App Store（StoreKit）或 Google Play 结算系统处理，我们不收集或存储您的支付卡信息。'
+              ]
+            },
+            {
+              title: '第三方服务说明',
+              intro: '为确保服务稳定运行，本游戏集成了以下第三方服务，其数据处理受各自隐私政策约束：',
+              bullets: [
+                '<strong>Google AdMob (Google LLC)：</strong>广告投放、防欺诈及崩溃诊断（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a> · <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob 说明</a>）',
+                '<strong>Vercel Inc. &amp; Upstash Inc.：</strong>网页托管与在线排行榜 Redis 存储（<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel 隐私政策</a> · <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash 隐私政策</a>）',
+                '<strong>Apple iCloud / StoreKit &amp; Google Play：</strong>跨设备云备份与内购交易验证（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a>）'
+              ]
+            },
+            {
+              title: '数据保留期限与删除方式',
+              bullets: [
+                '<strong>本地存档：</strong>卸载应用或清除浏览器站点数据即可立即删除。',
+                '<strong>iCloud 同步数据：</strong>可在 iOS「设置」&gt;「Apple ID」&gt;「iCloud」中随时关闭同步或清除数据。',
+                '<strong>周排行榜记录：</strong>系统将在 21 天后自动过期清除。',
+                '<strong>总排行榜记录删除申请：</strong>请将您的排行榜昵称发送至 <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a>，我们将在 7 个工作日内完成核实并永久删除。'
+              ]
+            },
+            {
+              title: '您的隐私权利与选择',
+              bullets: [
+                '<strong>管理 iOS 追踪权限：</strong>前往「设置」&gt;「隐私与安全性」&gt;「跟踪」随时撤回授权。',
+                '<strong>管理 Android 广告 ID：</strong>前往「设置」&gt;「Google」&gt;「广告」重置或删除广告 ID。',
+                '<strong>离线游玩：</strong>除在线排行榜外，您可全程离线游玩全部游戏内容。'
+              ]
+            },
+            {
+              title: '儿童隐私保护',
+              intro: '本游戏面向 12 岁及以上玩家，不会有意收集 13 岁以下（或当地法定数字同意年龄以下）儿童的个人信息。如发现相关误收集情况，请通过 <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a> 联系我们，我们将立即删除。'
+            },
+            {
+              title: '政策更新与联系我们',
+              intro: '如本隐私政策发生变更，我们将在此页面更新生效日期并发布最新版本。',
+              contact: true,
+              contactLabels: ['开发者', '支持邮箱', '官方网站', '生效日期']
+            }
+          ],
+          navSupport: '支持与常见问题',
+          navGame: '返回游戏',
+          copyright: '© 2026 liveasfilm. 保留所有权利。'
+        },
+
+        'zh-Hant': {
+          htmlLang: 'zh-Hant',
+          pageTitle: '隱私權政策 — 拍下即友軍',
+          brandName: '拍下即友軍',
+          kicker: 'PRIVACY POLICY · 隱私權政策',
+          h1: '隱私權政策',
+          subtitle: '本政策說明開發者 liveasfilm 提供的《拍下即友軍》（三國拍賣）行動應用程式與網頁版之資料處理與保護原則。',
+          meta: [
+            ['生效日期', '2026-12-08'],
+            ['開發者', 'liveasfilm'],
+            ['應用程式 ID', 'com.liveasfilm.samgukauction'],
+            ['聯絡信箱', 'liveasfilm@gmail.com']
+          ],
+          highlights: [
+            ['無需註冊帳號', '無需登入帳號，不蒐集姓名、電話或電子郵件，核心單人玩法完全支援離線遊玩。'],
+            ['極簡排行榜資料', '僅於您提交線上排行榜時保存匿名隨機 ID、自訂暱稱及波次／分數戰績。'],
+            ['透明廣告與追蹤控制', '嚴格遵循 Apple ATT 權限；拒絕追蹤時僅顯示非個人化廣告，購買《丞相之印》即永久移除插頁廣告。']
+          ],
+          sections: [
+            {
+              title: '蒐集的資料類型與用途',
+              intro: '本遊戲不要求建立帳號，僅在提供排行榜、雲端備份、廣告與內購功能時處理必要資訊。',
+              bullets: [
+                '<strong>線上排行榜資料（選用）：</strong>提交戰績時將儲存隨機產生的匿名識別碼（<code>playerId</code>）、您自訂的顯示暱稱及分數／波次統計，僅用於顯示每週與總排行榜。',
+                '<strong>遊戲存檔與雲端同步：</strong>武將解鎖、圖鑑、聲望與設定儲存於裝置本機；於 iOS 裝置上可透過 Apple iCloud 鍵值儲存（<code>NSUbiquitousKeyValueStore</code>）自動備份進度，開發者無法存取您的 iCloud 個人帳號。',
+                '<strong>廣告服務（Google AdMob 與 ATT）：</strong>本遊戲提供選用獎勵影片廣告（背水一戰復活、強化重骰、拍賣情報／重骰、指定拍品）及條件式結算插頁廣告（前 3 局及前 15 分鐘內絕不顯示，觀看獎勵廣告後當局免除）。iOS 端會請求 App Tracking Transparency（ATT）授權，拒絕後僅提供非個人化廣告。',
+                '<strong>應用程式內購買：</strong>《丞相之印》（<code>com.samguk.adfree_pass</code>）與《初漢出征新手包》（<code>com.samguk.starter_pack</code>）等非消耗性項目完全由 Apple App Store（StoreKit）或 Google Play 結帳系統處理，我們不會蒐集或儲存您的付款卡資訊。'
+              ]
+            },
+            {
+              title: '第三方服務',
+              intro: '為維持穩定營運，本遊戲整合以下第三方服務，並適用其各自之隱私權政策：',
+              bullets: [
+                '<strong>Google AdMob (Google LLC)：</strong>廣告投放、防舞弊與診斷（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a> · <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob 政策</a>）',
+                '<strong>Vercel Inc. &amp; Upstash Inc.：</strong>網頁託管與線上排行榜 Redis 儲存（<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel 隱私權政策</a> · <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash 隱私權政策</a>）',
+                '<strong>Apple iCloud / StoreKit &amp; Google Play：</strong>跨裝置雲端備份與購買驗證（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隱私權政策</a>）'
+              ]
+            },
+            {
+              title: '資料保存期間與刪除申請',
+              bullets: [
+                '<strong>本機存檔：</strong>解除安裝應用程式或清除瀏覽器網站資料即可立即移除。',
+                '<strong>iCloud 同步資料：</strong>可於 iOS「設定」&gt;「Apple ID」&gt;「iCloud」隨時關閉同步或管理空間。',
+                '<strong>每週排行榜紀錄：</strong>將於 21 天後自動到期刪除。',
+                '<strong>總排行榜刪除申請：</strong>請來信 <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a> 並提供顯示暱稱，我們將於 7 個工作天內完成核實並永久刪除。'
+              ]
+            },
+            {
+              title: '使用者權利與追蹤控制',
+              bullets: [
+                '<strong>iOS 追蹤權限：</strong>隨時前往「設定」&gt;「隱私權與安全性」&gt;「追蹤」撤回授權。',
+                '<strong>Android 廣告 ID：</strong>前往「設定」&gt;「Google」&gt;「廣告」重設或刪除廣告 ID。',
+                '<strong>離線遊玩：</strong>除線上排行榜外，所有單人遊戲內容皆可於離線狀態完整體驗。'
+              ]
+            },
+            {
+              title: '兒童隱私保護',
+              intro: '本遊戲適齡分級為 12+，不會刻意蒐集未滿 13 歲（或當地法定同意年齡以下）兒童之個人資料。若家長發現有誤蒐集情形，請聯絡 <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a>，我們將立即刪除。'
+            },
+            {
+              title: '政策修訂與聯絡我們',
+              intro: '本隱私權政策若因法規或服務異動而更新，將於本頁面公布最新版本與生效日期。',
+              contact: true,
+              contactLabels: ['開發者', '客服信箱', '官方網站', '生效日期']
+            }
+          ],
+          navSupport: '客服支援與 FAQ',
+          navGame: '返回遊戲',
+          copyright: '© 2026 liveasfilm. 保留所有權利。'
+        },
+
+        en: {
+          htmlLang: 'en',
+          pageTitle: 'Privacy Policy — Bid or Battle',
+          brandName: 'Bid or Battle',
+          kicker: 'PRIVACY POLICY',
+          h1: 'Privacy Policy',
+          subtitle: 'This Privacy Policy explains how liveasfilm handles data in Bid or Battle (Three Kingdoms Auction) on iOS, Android, and Web.',
+          meta: [
+            ['Effective Date', '2026-12-08'],
+            ['Developer', 'liveasfilm'],
+            ['Bundle ID', 'com.liveasfilm.samgukauction'],
+            ['Contact', 'liveasfilm@gmail.com']
+          ],
+          highlights: [
+            ['No Account Required', 'Play immediately without registration, email, or phone number. Core single-player gameplay works completely offline.'],
+            ['Minimal Leaderboard Data', 'Only an anonymous random Player ID, your chosen display nickname, and run score/wave stats are stored for optional online leaderboards.'],
+            ['Respectful Ads & ATT Control', 'We honor Apple App Tracking Transparency (ATT). Declining ATT serves non-personalized ads; Chancellor’s Seal removes interstitial ads permanently.']
+          ],
+          sections: [
+            {
+              title: 'Information We Collect & How We Use It',
+              intro: 'Bid or Battle does not require user accounts and collects only the minimum information needed to operate optional online features, cloud backup, advertising, and in-app purchases.',
+              bullets: [
+                '<strong>Online Leaderboard (Optional):</strong> When you submit a score, we store a randomly generated anonymous identifier (<code>playerId</code>), your chosen display nickname, and run statistics (score, wave, faction/roster summary) to power Weekly and All-Time leaderboards.',
+                '<strong>Local &amp; iCloud Save Data:</strong> Meta-progression (unlocked generals, codex, fame, settings, and purchase entitlements) is stored locally on your device. On iOS, progress may also sync via Apple iCloud Key-Value Store (<code>NSUbiquitousKeyValueStore</code>) according to your Apple ID settings. We cannot access your iCloud account.',
+                '<strong>Advertising (Google AdMob &amp; Apple ATT):</strong> We offer optional rewarded video ads (Last Stand revive, upgrade reroll, auction spy/reroll, nominate lot) and conditional run-end interstitial ads (never shown during your first 3 runs or first 15 minutes, and waived if you watched a rewarded ad in that run). On iOS, we ask for App Tracking Transparency (ATT) permission before accessing IDFA. If you decline, only non-personalized/contextual ads are served. Google AdMob may process device identifiers, IP address (coarse location), ad interaction, and diagnostic data.',
+                '<strong>In-App Purchases:</strong> Non-consumable purchases—Chancellor’s Seal (<code>com.samguk.adfree_pass</code>) and Expedition Starter Pack (<code>com.samguk.starter_pack</code>)—are processed solely by Apple App Store (StoreKit) or Google Play Billing. We never receive or store your payment card details.'
+              ]
+            },
+            {
+              title: 'Third-Party Services',
+              intro: 'We rely on the following trusted infrastructure providers, each governed by its own privacy policy:',
+              bullets: [
+                '<strong>Google AdMob (Google LLC):</strong> Ad delivery, measurement, and fraud prevention (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> · <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob Data Disclosure</a>)',
+                '<strong>Vercel Inc. &amp; Upstash Inc.:</strong> Web hosting and Redis storage for online leaderboards (<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel Privacy Policy</a> · <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash Privacy Policy</a>)',
+                '<strong>Apple Inc. (iCloud / StoreKit) &amp; Google Play:</strong> Cloud save backup and in-app billing (<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>)'
+              ]
+            },
+            {
+              title: 'Data Retention & Deletion Requests',
+              bullets: [
+                '<strong>Local Data:</strong> Deleted immediately when you uninstall the app or clear browser site data.',
+                '<strong>iCloud Save Data:</strong> Managed or removed anytime via iOS Settings &gt; Apple ID &gt; iCloud.',
+                '<strong>Weekly Leaderboard Entries:</strong> Automatically expire and are purged after 21 days.',
+                '<strong>All-Time Leaderboard Deletion:</strong> Email <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a> with your display nickname (and optional anonymous Player ID if available). We will delete your record within 7 business days.'
+              ]
+            },
+            {
+              title: 'Your Choices & Opt-Out Controls',
+              bullets: [
+                '<strong>iOS Tracking Opt-Out:</strong> Revoke tracking permission anytime in iOS Settings &gt; Privacy &amp; Security &gt; Tracking.',
+                '<strong>Android Ad ID Controls:</strong> Reset or delete your Advertising ID in Android Settings &gt; Google &gt; Ads.',
+                '<strong>Offline Play:</strong> You can enjoy the complete campaign and endless mode offline without sending any leaderboard data.'
+              ]
+            },
+            {
+              title: 'Children’s Privacy',
+              intro: 'Bid or Battle is rated 12+ / Teen for mild historical strategy combat. We do not knowingly collect personal information from children under 13 (or the applicable digital consent age in your jurisdiction). If you believe a child has submitted personal information, please contact <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a> for prompt removal.'
+            },
+            {
+              title: 'Policy Updates & Contact',
+              intro: 'We may update this Privacy Policy from time to time to reflect legal or product changes. Updates take effect on the Effective Date listed at the top of this page.',
+              contact: true,
+              contactLabels: ['Developer', 'Support Email', 'Website', 'Effective Date']
+            }
+          ],
+          navSupport: 'Support & FAQ',
+          navGame: 'Back to Game',
+          copyright: '© 2026 liveasfilm. All rights reserved.'
+        },
+
+        ja: {
+          htmlLang: 'ja',
+          pageTitle: 'プライバシーポリシー — 落札さもなくば敵軍',
+          brandName: '落札さもなくば敵軍',
+          kicker: 'PRIVACY POLICY · プライバシーポリシー',
+          h1: 'プライバシーポリシー',
+          subtitle: '開発者 liveasfilm が提供する『落札さもなくば敵軍』（三国志オークション）のアプリおよびWeb版における個人情報の取り扱いについて定めます。',
+          meta: [
+            ['施行日', '2026-12-08'],
+            ['開発者', 'liveasfilm'],
+            ['バンドルID', 'com.liveasfilm.samgukauction'],
+            ['お問い合わせ', 'liveasfilm@gmail.com']
+          ],
+          highlights: [
+            ['アカウント登録不要', '会員登録やメールアドレス・電話番号の収集は一切不要。オフラインでも本編をプレイできます。'],
+            ['最小限のランキング情報', 'オンラインランキング登録時にのみ、匿名ランダムID・任意ニックネーム・ウェーブ／スコアを保存します。'],
+            ['透明な広告とトラッキング管理', 'iOSのATT許可を尊重し、拒否時は非パーソナライズ広告のみ配信。『丞相の印』購入でインタースティシャル広告を永久解除できます。']
+          ],
+          sections: [
+            {
+              title: '収集する情報と利用目的',
+              intro: '本ゲームはアカウント登録を必要とせず、機能提供に必要な最小限のデータのみを取り扱います。',
+              bullets: [
+                '<strong>オンラインランキング情報（任意）：</strong>スコア送信時、ランダム生成された匿名識別子（<code>playerId</code>）、ユーザー指定のニックネーム、スコア・ウェーブ等の戦績を週間および総合ランキング表示のために保存します。',
+                '<strong>セーブデータとクラウド同期：</strong>武将解放・図鑑・名声・設定などは端末内に保存されます。iOS版では Apple iCloud Key-Value Store（<code>NSUbiquitousKeyValueStore</code>）により自動バックアップされる場合がありますが、開発者がお客様のiCloudアカウントへアクセスすることはありません。',
+                '<strong>広告配信（Google AdMob・Apple ATT）：</strong>任意視聴のリワード動画広告（背水の陣復活、強化リロール、競売諜報／再抽選、出品指名）および条件付きラン終了時インタースティシャル広告（初回3ラン・開始15分間は非表示、リワード視聴ランは免除）に Google AdMob を使用します。iOSでは App Tracking Transparency（ATT）で許可を求め、拒否された場合は非パーソナライズ広告のみを表示します。',
+                '<strong>アプリ内課金：</strong>『丞相の印』（<code>com.samguk.adfree_pass</code>）および『初陣スターターパック』（<code>com.samguk.starter_pack</code>）などの買い切り型課金は Apple App Store（StoreKit）または Google Play 決済により処理され、開発者が決済カード情報を取得・保管することはありません。'
+              ]
+            },
+            {
+              title: '第三者サービスの利用',
+              intro: '本サービスの安定運用のため、以下の外部サービスを利用しています。各社のプライバシーポリシーが適用されます。',
+              bullets: [
+                '<strong>Google AdMob (Google LLC)：</strong>広告配信・効果測定・不正防止（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a> ・ <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob ポリシー</a>）',
+                '<strong>Vercel Inc. &amp; Upstash Inc.：</strong>Webホスティングおよびオンラインランキング用Redis運用（<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel ポリシー</a> ・ <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash ポリシー</a>）',
+                '<strong>Apple Inc. (iCloud / StoreKit) &amp; Google Play：</strong>データバックアップおよび課金処理（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple プライバシーポリシー</a>）'
+              ]
+            },
+            {
+              title: 'データの保持期間と削除請求',
+              bullets: [
+                '<strong>端末内データ：</strong>アプリのアンインストールまたはブラウザデータ消去により即時削除されます。',
+                '<strong>iCloudバックアップ：</strong>iOSの「設定」&gt;「Apple ID」&gt;「iCloud」からいつでも同期解除・削除できます。',
+                '<strong>週間ランキング記録：</strong>21日経過後にサーバーから自動的に期限切れ削除されます。',
+                '<strong>総合ランキングの削除請求：</strong>表示ニックネームを添えて <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a> までご連絡ください。確認後7営業日以内に完全削除いたします。'
+              ]
+            },
+            {
+              title: 'ユーザーの権利とオプトアウト方法',
+              bullets: [
+                '<strong>iOSトラッキング拒否：</strong>「設定」&gt;「プライバシーとセキュリティ」&gt;「トラッキング」からいつでも許可を取り消せます。',
+                '<strong>Android広告ID管理：</strong>「設定」&gt;「Google」&gt;「広告」から広告IDのリセットまたは削除が可能です。',
+                '<strong>オフラインプレイ：</strong>オンラインランキングを除く全コンテンツをオフラインでプレイできます。'
+              ]
+            },
+            {
+              title: 'お子様のプライバシー',
+              intro: '本アプリは12歳以上対象の戦略ゲームであり、13歳未満（または各国のデジタル同意年齢未満）のお子様から意図的に個人情報を収集することはありません。万が一誤って登録された場合は <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a> までご連絡いただければ速やかに削除いたします。'
+            },
+            {
+              title: 'ポリシーの変更とお問い合わせ',
+              intro: '法令やサービス内容の変更に伴い本ポリシーを改定することがあります。改定時は本ページ上部の施行日を更新してお知らせします。',
+              contact: true,
+              contactLabels: ['開発者', 'サポート窓口', '公式サイト', '施行日']
+            }
+          ],
+          navSupport: 'サポート・FAQ',
+          navGame: 'ゲームへ戻る',
+          copyright: '© 2026 liveasfilm. All rights reserved.'
+        }
+      };
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        const v = String(raw).trim().toLowerCase().replace(/_/g, '-');
+        if (v === 'ko' || v.startsWith('ko-')) return 'ko';
+        if (v === 'ja' || v.startsWith('ja-')) return 'ja';
+        if (v === 'en' || v.startsWith('en-')) return 'en';
+        if (v === 'zh-hant' || v === 'zh-tw' || v === 'zh-hk' || v === 'zh-mo') return 'zh-Hant';
+        if (v === 'zh-hans' || v === 'zh-cn' || v === 'zh-sg' || v === 'zh') return 'zh-Hans';
+        return null;
+      }
+
+      function detectInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = normalizeLang(params.get('lang'));
+        if (fromQuery) return fromQuery;
+        try {
+          const saved = normalizeLang(localStorage.getItem('samguk_docs_lang'));
+          if (saved) return saved;
+        } catch (_) {}
+        const navs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || 'ko'];
+        for (const n of navs) {
+          const hit = normalizeLang(n);
+          if (hit) return hit;
+        }
+        return 'ko';
+      }
+
+      function render(lang) {
+        const key = SUPPORTED.includes(lang) ? lang : 'ko';
+        const d = CONTENT[key];
+        document.documentElement.lang = d.htmlLang;
+        document.title = d.pageTitle;
+        document.getElementById('brand-name').textContent = d.brandName;
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === key);
+        });
+
+        try {
+          localStorage.setItem('samguk_docs_lang', key);
+        } catch (_) {}
+
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', key);
+          window.history.replaceState(null, '', url.toString());
+        } catch (_) {}
+
+        const metaHtml = d.meta
+          .map(([k, v]) => `<span><strong>${k}:</strong> ${v === 'liveasfilm@gmail.com' ? `<a href="mailto:${v}">${v}</a>` : v}</span>`)
+          .join('');
+
+        const highlightsHtml = d.highlights
+          .map(([title, body]) => `<div class="summary-card"><h3>${title}</h3><p>${body}</p></div>`)
+          .join('');
+
+        const sectionsHtml = d.sections
+          .map((sec, idx) => {
+            const intro = sec.intro ? `<p>${sec.intro}</p>` : '';
+            const bullets = sec.bullets
+              ? `<ul>${sec.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
+              : '';
+            const contact = sec.contact
+              ? `<div class="contact-box">
+                   <div><strong>${sec.contactLabels[0]}:</strong> liveasfilm</div>
+                   <div><strong>${sec.contactLabels[1]}:</strong> <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a></div>
+                   <div><strong>${sec.contactLabels[2]}:</strong> <a href="https://liveasfilm.github.io/samguk-auction-site/">liveasfilm.github.io/samguk-auction-site</a></div>
+                   <div><strong>${sec.contactLabels[3]}:</strong> 2026-12-08</div>
+                 </div>`
+              : '';
+            return `<section class="doc-section">
+              <h2><span class="sec-num">${idx + 1}</span><span>${sec.title}</span></h2>
+              ${intro}${bullets}${contact}
+            </section>`;
+          })
+          .join('');
+
+        const root = document.getElementById('policy-root');
+        root.innerHTML = `
+          <article class="hero">
+            <span class="hero-kicker">${d.kicker}</span>
+            <h1>${d.h1}</h1>
+            <p class="hero-sub">${d.subtitle}</p>
+            <div class="meta-row">${metaHtml}</div>
+          </article>
+          <section class="summary-grid" aria-label="Summary">${highlightsHtml}</section>
+          ${sectionsHtml}
+          <footer class="footer">
+            <div>${d.copyright}</div>
+            <div class="footer-links">
+              <a class="nav-pill" href="./support.html?lang=${encodeURIComponent(key)}">${d.navSupport}</a>
+              <a class="nav-pill primary" href="https://samguk-auction.vercel.app/">${d.navGame}</a>
+            </div>
+          </footer>
+        `;
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => render(btn.dataset.lang));
+      });
+
+      render(detectInitialLang());
+    })();
+  </script>
+</body>
+</html>

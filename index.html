@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3ead8" />
+  <title>고객지원 — 낙찰 아니면 적군</title>
+    <style>
+    :root {
+      --bg: #f3ead8;
+      --bg-deep: #eadec6;
+      --paper: #faf4e6;
+      --paper-soft: #f6eedc;
+      --ink: #241a14;
+      --ink-muted: #5c4a38;
+      --ink-soft: #7d6b57;
+      --seal: #b3261a;
+      --seal-dark: #8e1c13;
+      --jade: #1f6b53;
+      --gold: #8c4d0e;
+      --border: #d2c0a1;
+      --border-strong: #bfa06c;
+      --shadow: 0 8px 28px rgba(48, 32, 16, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 90% 35% at 50% 0%, rgba(184, 134, 53, 0.14) 0%, rgba(243, 234, 216, 0) 70%),
+        linear-gradient(180deg, #eee4ce 0%, var(--bg) 36%, var(--bg-deep) 100%);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Yu Gothic', 'Segoe UI', sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--jade);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--seal); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(243, 234, 216, 0.92);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      background: var(--seal);
+      color: #fffaf0;
+      font-family: 'Noto Serif KR', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', serif;
+      font-size: 14px;
+      font-weight: 900;
+      border: 1.5px solid var(--seal-dark);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 250, 240, 0.35), 0 2px 6px rgba(179, 38, 26, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Noto Serif KR', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', serif;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1.25px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--seal);
+      color: var(--seal);
+    }
+    .lang-btn.active {
+      background: var(--seal);
+      border-color: var(--seal-dark);
+      color: #fffdf8;
+      box-shadow: 0 2px 8px rgba(179, 38, 26, 0.24);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #fcf7eb 0%, var(--paper) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 28px 26px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(191, 160, 108, 0.38);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--seal);
+      background: rgba(179, 38, 26, 0.08);
+      border: 1px solid rgba(179, 38, 26, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: 'Noto Serif KR', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', serif;
+      font-size: clamp(24px, 4.2vw, 34px);
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1.5px solid var(--seal-dark);
+      background: var(--seal);
+      color: #fffdf8;
+      box-shadow: 0 4px 12px rgba(179, 38, 26, 0.22);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .btn-action:hover {
+      background: var(--seal-dark);
+      color: #fffdf8;
+      transform: translateY(-1px);
+    }
+    .btn-action.secondary {
+      background: var(--paper-soft);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      box-shadow: none;
+    }
+    .btn-action.secondary:hover {
+      border-color: var(--seal);
+      color: var(--seal);
+    }
+
+    .card-block {
+      background: var(--paper);
+      border: 1.25px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(48, 32, 16, 0.04);
+    }
+
+    .card-block h2 {
+      margin: 0 0 14px;
+      font-family: 'Noto Serif KR', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', serif;
+      font-size: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--seal);
+      transform: rotate(45deg);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .guide-step {
+      background: var(--paper-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 15px;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fffdf8;
+      background: var(--jade);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .guide-step h3 {
+      margin: 0 0 5px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .guide-step p {
+      margin: 0;
+      font-size: 13.2px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--paper-soft);
+      border: 1.25px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      transition: border-color 0.15s ease;
+    }
+    details.faq-item[open] {
+      border-color: var(--seal);
+      background: #fffaf0;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: '+';
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--seal);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.68;
+    }
+    .faq-body p { margin: 0 0 8px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-tile {
+      background: var(--paper-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      font-size: 14px;
+    }
+    .contact-tile h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    .contact-tile p, .contact-tile ul {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+    .contact-tile ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.25px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover {
+      border-color: var(--seal);
+      color: var(--seal);
+      background: #fff9ec;
+    }
+    .nav-pill.primary {
+      background: var(--seal);
+      border-color: var(--seal-dark);
+      color: #fffdf8;
+    }
+    .nav-pill.primary:hover {
+      background: var(--seal-dark);
+      color: #fffdf8;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 20px 18px; }
+      .card-block { padding: 18px 16px; }
+      .topbar-inner { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./">
+        <span class="seal-stamp" aria-hidden="true">援</span>
+        <span class="brand-title" id="brand-name">낙찰 아니면 적군</span>
+      </a>
+      <nav class="lang-bar" aria-label="Language selector">
+        <button class="lang-btn" data-lang="ko" type="button">한국어</button>
+        <button class="lang-btn" data-lang="zh-Hans" type="button">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant" type="button">繁體中文</button>
+        <button class="lang-btn" data-lang="en" type="button">English</button>
+        <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="support-root"></main>
+
+  <script>
+    (function () {
+      const SUPPORTED = ['ko', 'zh-Hans', 'zh-Hant', 'en', 'ja'];
+
+      const CONTENT = {
+        ko: {
+          htmlLang: 'ko',
+          pageTitle: '고객지원 — 낙찰 아니면 적군',
+          brandName: '낙찰 아니면 적군',
+          kicker: 'PLAYER SUPPORT · 고객지원',
+          h1: '고객지원 및 자주 묻는 질문',
+          subtitle: '「낙찰 아니면 적군」(삼국지 경매)의 빠른 플레이 가이드, 구매 복원, iCloud 동기화, 버그 제보 및 데이터 삭제 안내를 확인하세요.',
+          ctaMail: '이메일 문의하기',
+          ctaPrivacy: '개인정보처리방침 보기',
+          guideTitle: '30초 빠른 플레이 가이드',
+          steps: [
+            ['STEP 1', '경매장 심리전', '매 웨이브 출품되는 명장·병종·보물을 두고 적 군주와 입찰 경쟁을 벌입니다. 상대의 블러핑을 읽고 군자금을 조율하세요.'],
+            ['STEP 2', '낙찰하면 아군, 넘기면 적군', '내가 낙찰하면 아군 편성에 합류하고, 포기하면 적 군주가 사들여 곧바로 우리 성문으로 진격해 옵니다.'],
+            ['STEP 3', '실시간 공성전 & 일기토', '화살비, 무쌍 피버, 1:1 일기토로 전세를 뒤집으세요. 성문을 지켜내고 9개 세력·45웨이브 천하통일에 도전합니다.'],
+            ['STEP 4', '3단 합체 · 48종 각성 · 인연', '동일 장수 합체와 48개 분기 각성 트리, 도원결의 등 10종 인연 시너지로 무한 모드와 10단계 승천을 돌파하세요.']
+          ],
+          faqTitle: '자주 묻는 질문 (FAQ)',
+          faqs: [
+            [
+              '기기를 변경했는데 구매 내역(승상의 인장 / 스타터팩)을 어떻게 복원하나요?',
+              '타이틀 화면의 [인장 상점]을 열고 하단의 [구매 복원] 버튼을 눌러주세요. 구매 시 사용한 동일한 Apple ID 또는 Google 계정으로 로그인되어 있으면 「승상의 인장」과 「초한 출정 스타터팩」이 즉시 복원됩니다. 비소모성 상품이므로 중복 결제되지 않습니다.'
+            ],
+            [
+              'iCloud 클라우드 동기화는 어떻게 작동하나요?',
+              'iOS 앱에서는 Apple iCloud Key-Value Store를 통해 도감, 해금 장수, 명성, 승천 기록 등 메타 진행도가 자동으로 백업·동기화됩니다. 기기의 [설정] > [Apple ID] > [iCloud]가 활성화되어 있는지 확인해 주세요.'
+            ],
+            [
+              '온라인 리더보드와 오프라인 플레이는 어떻게 되나요?',
+              '핵심 캠페인(45웨이브), 무한 모드, 승천 모드는 인터넷 연결 없이 오프라인으로 완벽하게 플레이할 수 있습니다. 온라인 리더보드는 네트워크가 연결된 상태에서 출정 종료 시 주간/전체 순위를 자동 반영하며, 계정 가입 없이 자유롭게 닉네임을 설정할 수 있습니다.'
+            ],
+            [
+              '「승상의 인장」(광고 제거 패스)에는 어떤 혜택이 포함되나요?',
+              '단 한 번의 구매로 판 종료 전면 광고가 영구 제거되며, 선택형 보상형 광고 위치(부활·재추첨·경매 첩보 등)도 광고 시청 없이 즉시 혜택을 받을 수 있습니다. 추가로 자동 화살비 편의 기능과 황금 승상 인장 꾸미기 요소가 제공됩니다. 경매 금화나 능력치 우위 같은 Pay-to-Win 요소는 일절 판매하지 않습니다.'
+            ],
+            [
+              '게임 내 언어는 어떻게 변경하나요?',
+              '게임 타이틀 화면 또는 설정 메뉴의 언어 선택에서 한국어, 중국어 간체(简体中文), 중국어 번체(繁體中文), 영어(English), 일본어(日本語) 5개 언어를 즉시 전환할 수 있습니다.'
+            ],
+            [
+              '버그 제보나 리더보드 데이터 삭제는 어떻게 요청하나요?',
+              '아래 지원 이메일(liveasfilm@gmail.com)로 기기 모델, OS 버전, 발생 웨이브/상황을 보내주시면 빠르게 확인해 드립니다. 온라인 리더보드 기록 삭제를 원하실 경우 표시 닉네임을 함께 기재해 주시면 영업일 기준 7일 이내에 영구 삭제합니다.'
+            ]
+          ],
+          contactTitle: '직접 문의 및 제보',
+          contactEmailTitle: '지원 이메일',
+          contactEmailDesc: '평일 기준 2~3영업일 내에 회신해 드립니다.',
+          contactTipsTitle: '문의 시 함께 알려주시면 좋아요',
+          contactTips: [
+            '사용 기기 모델 및 iOS/Android 버전',
+            '게임 버전 및 문제 발생 시점(예: 18웨이브 경매 중)',
+            '구매/리더보드 관련 문의 시 영수증 주문번호 또는 닉네임'
+          ],
+          navPrivacy: '개인정보처리방침',
+          navGame: '게임으로 돌아가기',
+          copyright: '© 2026 liveasfilm. All rights reserved.'
+        },
+
+        'zh-Hans': {
+          htmlLang: 'zh-Hans',
+          pageTitle: '玩家支持 — 拍下即友军',
+          brandName: '拍下即友军',
+          kicker: 'PLAYER SUPPORT · 玩家支持',
+          h1: '玩家支持与常见问题',
+          subtitle: '查看《拍下即友军》（三国拍卖）快速上手指南、内购恢复、iCloud 同步、问题反馈与数据删除说明。',
+          ctaMail: '发送支持邮件',
+          ctaPrivacy: '查看隐私政策',
+          guideTitle: '30 秒快速上手指南',
+          steps: [
+            ['第 1 步', '拍卖场心理博弈', '每波围绕名将、兵种与宝物与敌方诸侯竞价。识破对手虚张声势，掌控军饷节奏。'],
+            ['第 2 步', '拍下即友军，放弃即敌军', '成功拍下即可编入我方阵容；一旦放弃，敌方诸侯就会将其买下并立即率军攻打城门。'],
+            ['第 3 步', '实时守城与单挑', '善用箭雨、无双狂热与 1v1 单挑扭转战局，守护城门并征战 9 大势力、45 波天下统一战役。'],
+            ['第 4 步', '三阶合体 · 48 分支觉醒 · 羁绊', '通过武将合体、48 节点分支觉醒树与桃园结义等 10 大羁绊组合，挑战无尽模式与 10 阶升天。']
+          ],
+          faqTitle: '常见问题 (FAQ)',
+          faqs: [
+            [
+              '更换设备后如何恢复已购买的《丞相之印》或新手包？',
+              '打开标题界面的「印章商店」，点击底部的「恢复购买」按钮。只要登录购买时使用的同一 Apple ID 或 Google 账号，即可免费恢复所有非消耗型内购项目，绝不会重复扣费。'
+            ],
+            [
+              'iCloud 云同步如何工作？',
+              'iOS 版本会自动通过 Apple iCloud 键值存储同步图鉴、已解锁武将、声望与升天进度。请在系统「设置」>「Apple ID」>「iCloud」中确认已开启同步。'
+            ],
+            [
+              '离线可以游玩吗？在线排行榜如何更新？',
+              '除在线排行榜外，45 波战役、无尽模式与升天挑战均可全程离线游玩。联网结算时将自动上传至周榜与总榜，无需注册账号即可自由设置昵称。'
+            ],
+            [
+              '《丞相之印》（免广告通行证）包含哪些内容？',
+              '一次性买断即可永久移除局末插屏广告，并免看视频直接领取所有可选激励奖励（复活、重随、拍卖情报等），同时解锁自动箭雨便捷功能与黄金丞相印外观。本游戏绝不售卖影响拍卖公平的付费数值。'
+            ],
+            [
+              '如何在游戏内切换语言？',
+              '在标题界面或设置菜单中可随时切换简体中文、繁體中文、한국어、English 与 日本語五种语言。'
+            ],
+            [
+              '如何反馈 Bug 或申请删除排行榜数据？',
+              '请发送邮件至 liveasfilm@gmail.com 并附带设备型号、系统版本及问题波次。如需删除在线排行榜记录，请注明您的排行榜昵称，我们将在 7 个工作日内永久删除。'
+            ]
+          ],
+          contactTitle: '联系我们',
+          contactEmailTitle: '官方支持邮箱',
+          contactEmailDesc: '我们通常会在 2–3 个工作日内回复您的邮件。',
+          contactTipsTitle: '来信时建议附带以下信息',
+          contactTips: [
+            '设备型号及 iOS / Android 系统版本',
+            '游戏版本号及问题发生场景（例如第 18 波拍卖阶段）',
+            '涉及购买恢复或数据删除时，请附订单号或排行榜昵称'
+          ],
+          navPrivacy: '隐私政策',
+          navGame: '返回游戏',
+          copyright: '© 2026 liveasfilm. 保留所有权利。'
+        },
+
+        'zh-Hant': {
+          htmlLang: 'zh-Hant',
+          pageTitle: '客服支援 — 拍下即友軍',
+          brandName: '拍下即友軍',
+          kicker: 'PLAYER SUPPORT · 客服支援',
+          h1: '客服支援與常見問題',
+          subtitle: '查閱《拍下即友軍》（三國拍賣）快速上手指南、恢復購買、iCloud 雲端同步、問題回報與資料刪除說明。',
+          ctaMail: '寄送客服信件',
+          ctaPrivacy: '檢視隱私權政策',
+          guideTitle: '30 秒快速上手指南',
+          steps: [
+            ['步驟 1', '拍賣場心理博弈', '每波圍繞名將、兵種與寶物與敵方諸侯競標，識破對手虛張聲勢並掌握軍資節奏。'],
+            ['步驟 2', '拍下即友軍，放棄即敵軍', '成功得標立即編入我軍陣容；一旦流標放棄，敵方諸侯便會買下並立刻率軍進攻城門。'],
+            ['步驟 3', '即時守城與單挑', '靈活施放箭雨、無雙狂熱與 1v1 單挑逆轉戰局，鎮守城關征服 9 大勢力 45 波戰役。'],
+            ['步驟 4', '三階合體 · 48 分支覺醒 · 羈絆', '透過武將合體、48 節點覺醒樹與桃園結義等 10 大名將羈絆，制霸無盡模式與 10 階升天。']
+          ],
+          faqTitle: '常見問題 (FAQ)',
+          faqs: [
+            [
+              '更換裝置後如何恢復《丞相之印》或新手包？',
+              '前往主畫面的「印章商店」並點擊「恢復購買」。只要登入原購買使用的 Apple ID 或 Google 帳號，即可立即恢復非消耗性購買項目，不會重複扣款。'
+            ],
+            [
+              'iCloud 雲端同步如何運作？',
+              'iOS 版本透過 Apple iCloud 鍵值儲存自動備份圖鑑、解鎖武將、聲望與升天紀錄。請確認裝置的「設定」>「Apple ID」>「iCloud」已啟用。'
+            ],
+            [
+              '支援離線遊玩嗎？線上排行榜怎麼運作？',
+              '核心 45 波戰役、無盡模式與升天模式皆可全程離線暢玩。連線狀態下結算戰績會自動更新至每週／總排行榜，無須註冊帳號即可自訂暱稱。'
+            ],
+            [
+              '《丞相之印》（去廣告通行證）包含哪些內容？',
+              '一次買斷即可永久移除結算插頁廣告，並免觀看直接領取選用獎勵（復活、重骰、拍賣情報等），另附自動箭雨便利功能與黃金丞相印外觀。絕不販售破壞拍賣公平的課金戰力。'
+            ],
+            [
+              '如何在遊戲中切換語言？',
+              '可在主畫面或設定選單中隨時切換繁體中文、简体中文、한국어、English 與 日本語五種語言。'
+            ],
+            [
+              '如何回報 Bug 或申請刪除排行榜資料？',
+              '請寄信至 liveasfilm@gmail.com 並附上裝置型號、系統版本與發生情境；若要刪除排行榜資料，請註明顯示暱稱，我們將於 7 個工作天內永久清除。'
+            ]
+          ],
+          contactTitle: '聯絡我們',
+          contactEmailTitle: '客服信箱',
+          contactEmailDesc: '我們通常會於 2–3 個工作天內回覆。',
+          contactTipsTitle: '來信時建議提供以下資訊',
+          contactTips: [
+            '裝置型號與 iOS / Android 系統版本',
+            '遊戲版本與問題發生時機（例如第 18 波拍賣中）',
+            '購買恢復或資料刪除請求請附上訂單編號或排行榜暱稱'
+          ],
+          navPrivacy: '隱私權政策',
+          navGame: '返回遊戲',
+          copyright: '© 2026 liveasfilm. 保留所有權利。'
+        },
+
+        en: {
+          htmlLang: 'en',
+          pageTitle: 'Support — Bid or Battle',
+          brandName: 'Bid or Battle',
+          kicker: 'PLAYER SUPPORT',
+          h1: 'Support & Frequently Asked Questions',
+          subtitle: 'Quick gameplay guide, purchase restoration, iCloud sync, bug reporting, and data deletion help for Bid or Battle (Three Kingdoms Auction).',
+          ctaMail: 'Email Support',
+          ctaPrivacy: 'Read Privacy Policy',
+          guideTitle: '30-Second Quick Guide',
+          steps: [
+            ['STEP 1', 'Outbid Rival Warlords', 'Every wave opens an auction of historic generals, troops, and relics. Read AI bluffs and budget your war chest wisely.'],
+            ['STEP 2', 'Win an Ally or Face a Foe', 'Win a lot and they fight under your banner. Pass, and the rival warlord buys them and marches straight at your castle gate!'],
+            ['STEP 3', 'Real-Time Castle Defense', 'Unleash Arrow Rain, trigger Musou Fever, and clash in 1v1 Duels across 9 factions and a 45-wave unification campaign.'],
+            ['STEP 4', 'Merge, Awaken & Bond', 'Fuse generals up to Tier 3, branch through 48 awakening nodes, and activate 10 legendary bonds to conquer Endless & 10 Ascension tiers.']
+          ],
+          faqTitle: 'Frequently Asked Questions',
+          faqs: [
+            [
+              'How do I restore my purchases (Chancellor’s Seal / Starter Pack) on a new device?',
+              'Open the Seal Shop from the title screen and tap "Restore Purchases". As long as you are signed in with the same Apple ID or Google account used for the original purchase, all non-consumable unlocks are restored immediately at no extra cost.'
+            ],
+            [
+              'How does iCloud Save Sync work?',
+              'On iOS, your meta-progression (codex, unlocked generals, fame, and Ascension records) backs up automatically via Apple iCloud Key-Value Store. Make sure iCloud is enabled under iOS Settings > Apple ID > iCloud.'
+            ],
+            [
+              'Can I play offline? How does the Online Leaderboard work?',
+              'Yes! The entire 45-wave campaign, Endless mode, and all 10 Ascension levels are 100% playable offline. When connected, completed runs can be posted to the Weekly and All-Time online leaderboards using any display nickname—no account sign-up required.'
+            ],
+            [
+              'What is included in Chancellor’s Seal (Ad-Free Pass)?',
+              'A single non-consumable purchase permanently removes run-end interstitial ads and grants instant claims on optional rewarded placements (Last Stand revive, rerolls, auction spy). It also unlocks Auto Arrow Rain convenience and the Golden Seal cosmetic—with strictly zero pay-to-win stats or auction gold.'
+            ],
+            [
+              'How do I change the in-game language?',
+              'Open the language switcher from the title screen or settings menu to switch anytime between English, Korean (한국어), Simplified Chinese (简体中文), Traditional Chinese (繁體中文), and Japanese (日本語).'
+            ],
+            [
+              'How do I report a bug or request leaderboard data deletion?',
+              'Email us at liveasfilm@gmail.com with your device model, OS version, and what happened. To request permanent deletion of an online leaderboard record, include your display nickname and we will process it within 7 business days.'
+            ]
+          ],
+          contactTitle: 'Contact Support',
+          contactEmailTitle: 'Support Email',
+          contactEmailDesc: 'We typically respond within 2–3 business days.',
+          contactTipsTitle: 'Helpful Details to Include',
+          contactTips: [
+            'Device model and iOS / Android OS version',
+            'Game version and where the issue occurred (e.g., Wave 18 auction)',
+            'Order ID or leaderboard nickname for billing or deletion requests'
+          ],
+          navPrivacy: 'Privacy Policy',
+          navGame: 'Back to Game',
+          copyright: '© 2026 liveasfilm. All rights reserved.'
+        },
+
+        ja: {
+          htmlLang: 'ja',
+          pageTitle: 'サポート — 落札さもなくば敵軍',
+          brandName: '落札さもなくば敵軍',
+          kicker: 'PLAYER SUPPORT · サポート',
+          h1: 'サポート・よくある質問',
+          subtitle: '『落札さもなくば敵軍』（三国志オークション）のクイックガイド、購入復元、iCloud同期、不具合報告・データ削除のご案内です。',
+          ctaMail: 'メールでお問い合わせ',
+          ctaPrivacy: 'プライバシーポリシーを見る',
+          guideTitle: '30秒クイックプレイガイド',
+          steps: [
+            ['STEP 1', '競売場の心理戦', '各ウェーブに出品される名将・兵種・宝物を敵君主と競り合います。ブラフを見抜き軍資金を配分しましょう。'],
+            ['STEP 2', '落札すれば味方、見送れば敵軍', '落札した武将は自軍に加わり、見送った品は敵君主が買い取りそのまま城門へ進軍してきます。'],
+            ['STEP 3', 'リアルタイム防衛＆一騎打ち', '矢の雨・無双フィーバー・1対1の一騎打ちで戦況を覆し、9勢力・全45ウェーブの天下統一を目指しましょう。'],
+            ['STEP 4', '3段階合体・48分岐覚醒・絆', '同武将合体と48ノードの覚醒ツリー、桃園の誓いなど10種の絆でエンドレス＆昇天10段階を制覇します。']
+          ],
+          faqTitle: 'よくある質問 (FAQ)',
+          faqs: [
+            [
+              '機種変更時に『丞相の印』やスターターパックを復元するには？',
+              'タイトル画面の「印章ショップ」を開き、下部の「購入を復元」をタップしてください。購入時と同じ Apple ID または Google アカウントでサインインしていれば、追加課金なしで即座に復元されます。'
+            ],
+            [
+              'iCloud クラウド同期はどのように機能しますか？',
+              'iOS版では Apple iCloud Key-Value Store により、図鑑・解放武将・名声・昇天記録が自動バックアップされます。端末の「設定」>「Apple ID」>「iCloud」がオンになっているかご確認ください。'
+            ],
+            [
+              'オフラインでも遊べますか？ランキングの仕組みは？',
+              'はい。全45ウェーブのキャンペーン、エンドレス、昇天モードは完全オフラインで遊べます。オンライン接続時にはアカウント登録不要で任意のニックネームにて週間・総合ランキングへ参加できます。'
+            ],
+            [
+              '『丞相の印』（広告解除パス）の特典は何ですか？',
+              '買い切り購入でラン終了時のインタースティシャル広告が永久に非表示になり、任意のリワード枠（復活・リロール・競売諜報など）も広告視聴なしで即時受け取れます。さらに自動矢の雨機能と黄金印章コスメティックを解放。課金による競売バランス崩壊（Pay-to-Win）は一切ありません。'
+            ],
+            [
+              'ゲーム内の言語を切り替えるには？',
+              'タイトル画面または設定メニューから、日本語・한국어・简体中文・繁體中文・English の5言語をいつでも切り替えられます。'
+            ],
+            [
+              '不具合報告やランキングデータの削除はどう依頼すればよいですか？',
+              'liveasfilm@gmail.com まで端末機種・OSバージョン・発生状況をお送りください。オンラインランキング記録の削除をご希望の場合は表示ニックネームをご記入いただければ7営業日以内に完全削除いたします。'
+            ]
+          ],
+          contactTitle: 'お問い合わせ',
+          contactEmailTitle: 'サポートメールアドレス',
+          contactEmailDesc: '通常2〜3営業日以内に返信いたします。',
+          contactTipsTitle: 'お問い合わせ時にご記載いただきたい情報',
+          contactTips: [
+            'ご利用端末の機種名および iOS / Android バージョン',
+            'アプリバージョンと不具合が発生した場面（例：Wave 18の競売中）',
+            '課金復元・データ削除のご依頼時は注文番号またはニックネーム'
+          ],
+          navPrivacy: 'プライバシーポリシー',
+          navGame: 'ゲームへ戻る',
+          copyright: '© 2026 liveasfilm. All rights reserved.'
+        }
+      };
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        const v = String(raw).trim().toLowerCase().replace(/_/g, '-');
+        if (v === 'ko' || v.startsWith('ko-')) return 'ko';
+        if (v === 'ja' || v.startsWith('ja-')) return 'ja';
+        if (v === 'en' || v.startsWith('en-')) return 'en';
+        if (v === 'zh-hant' || v === 'zh-tw' || v === 'zh-hk' || v === 'zh-mo') return 'zh-Hant';
+        if (v === 'zh-hans' || v === 'zh-cn' || v === 'zh-sg' || v === 'zh') return 'zh-Hans';
+        return null;
+      }
+
+      function detectInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = normalizeLang(params.get('lang'));
+        if (fromQuery) return fromQuery;
+        try {
+          const saved = normalizeLang(localStorage.getItem('samguk_docs_lang'));
+          if (saved) return saved;
+        } catch (_) {}
+        const navs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || 'ko'];
+        for (const n of navs) {
+          const hit = normalizeLang(n);
+          if (hit) return hit;
+        }
+        return 'ko';
+      }
+
+      function render(lang) {
+        const key = SUPPORTED.includes(lang) ? lang : 'ko';
+        const d = CONTENT[key];
+        document.documentElement.lang = d.htmlLang;
+        document.title = d.pageTitle;
+        document.getElementById('brand-name').textContent = d.brandName;
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === key);
+        });
+
+        try {
+          localStorage.setItem('samguk_docs_lang', key);
+        } catch (_) {}
+
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', key);
+          window.history.replaceState(null, '', url.toString());
+        } catch (_) {}
+
+        const stepsHtml = d.steps
+          .map(([tag, title, body]) => `
+            <div class="guide-step">
+              <span class="step-tag">${tag}</span>
+              <h3>${title}</h3>
+              <p>${body}</p>
+            </div>
+          `)
+          .join('');
+
+        const faqsHtml = d.faqs
+          .map(([q, a], idx) => `
+            <details class="faq-item"${idx === 0 ? ' open' : ''}>
+              <summary>${q}</summary>
+              <div class="faq-body"><p>${a}</p></div>
+            </details>
+          `)
+          .join('');
+
+        const tipsHtml = d.contactTips.map((t) => `<li>${t}</li>`).join('');
+
+        const root = document.getElementById('support-root');
+        root.innerHTML = `
+          <article class="hero">
+            <span class="hero-kicker">${d.kicker}</span>
+            <h1>${d.h1}</h1>
+            <p class="hero-sub">${d.subtitle}</p>
+            <div class="hero-actions">
+              <a class="btn-action" href="mailto:liveasfilm@gmail.com?subject=%5B${encodeURIComponent(d.brandName)}%5D%20Support">${d.ctaMail}</a>
+              <a class="btn-action secondary" href="./privacy.html?lang=${encodeURIComponent(key)}">${d.ctaPrivacy}</a>
+            </div>
+          </article>
+
+          <section class="card-block">
+            <h2><span class="badge-dot" aria-hidden="true"></span>${d.guideTitle}</h2>
+            <div class="guide-grid">${stepsHtml}</div>
+          </section>
+
+          <section class="card-block">
+            <h2><span class="badge-dot" aria-hidden="true"></span>${d.faqTitle}</h2>
+            <div class="faq-list">${faqsHtml}</div>
+          </section>
+
+          <section class="card-block">
+            <h2><span class="badge-dot" aria-hidden="true"></span>${d.contactTitle}</h2>
+            <div class="contact-grid">
+              <div class="contact-tile">
+                <h3>${d.contactEmailTitle}</h3>
+                <p><a href="mailto:liveasfilm@gmail.com"><strong>liveasfilm@gmail.com</strong></a></p>
+                <p style="margin-top:6px;">${d.contactEmailDesc}</p>
+              </div>
+              <div class="contact-tile">
+                <h3>${d.contactTipsTitle}</h3>
+                <ul>${tipsHtml}</ul>
+              </div>
+            </div>
+          </section>
+
+          <footer class="footer">
+            <div>${d.copyright}</div>
+            <div class="footer-links">
+              <a class="nav-pill" href="./privacy.html?lang=${encodeURIComponent(key)}">${d.navPrivacy}</a>
+              <a class="nav-pill primary" href="https://samguk-auction.vercel.app/">${d.navGame}</a>
+            </div>
+          </footer>
+        `;
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => render(btn.dataset.lang));
+      });
+
+      render(detectInitialLang());
+    })();
+  </script>
+</body>
+</html>
