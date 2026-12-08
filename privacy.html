@@ -395,7 +395,7 @@
           h1: '개인정보처리방침',
           subtitle: '개발사 liveasfilm이 제공하는 「낙찰 아니면 적군」(삼국지 경매) 모바일 앱 및 웹 서비스의 개인정보 처리 기준을 안내합니다.',
           meta: [
-            ['시행일', '2026-12-08'],
+            ['시행일', '2026-12-09'],
             ['개발사', 'liveasfilm'],
             ['앱 ID', 'com.liveasfilm.samgukauction'],
             ['문의', 'liveasfilm@gmail.com']
@@ -412,6 +412,7 @@
               bullets: [
                 '<strong>온라인 리더보드 정보(선택):</strong> 랭킹 등록 시 무작위로 생성된 익명 식별자(<code>playerId</code>), 사용자가 직접 지정한 표시 닉네임, 출정 점수·웨이브·편성 요약 기록을 수집하여 주간/전체 순위를 표시합니다.',
                 '<strong>게임 진행 데이터(로컬 및 iCloud):</strong> 해금 장수, 도감, 명성, 설정 및 구매 복원 상태는 기기 내 저장소(localStorage)에 저장됩니다. iOS 기기에서는 사용자의 iCloud 설정에 따라 Apple iCloud Key-Value Store(<code>NSUbiquitousKeyValueStore</code>)로 자동 백업될 수 있으며, 개발사는 사용자의 iCloud 계정에 접근할 수 없습니다.',
+                '<strong>앱 이용 통계(Google Analytics for Firebase):</strong> 모바일 앱(iOS·Android)은 게임 밸런스와 안정성을 개선하기 위해 Firebase 분석 SDK를 사용합니다. 앱 설치·실행·세션, 기기 종류·OS 버전, 대략적인 지역(IP 기반), 앱 인스턴스 ID와 함께 튜토리얼 진행, 판 시작·종료, 웨이브 클리어, 보상형 광고 시청 완료, 인앱 구매 완료 같은 게임 내 이벤트가 수집됩니다. 이름·이메일 등 개인을 직접 식별하는 정보는 보내지 않으며, 웹 버전에서는 수집하지 않습니다.',
                 '<strong>광고 제공 데이터(Google AdMob):</strong> 선택형 보상형 동영상 광고(배수의 진 부활, 강화 재추첨, 경매 첩보/재입찰, 품목 지명) 및 조건부 판 종료 전면 광고 제공을 위해 Google AdMob SDK가 사용됩니다. iOS에서는 Apple App Tracking Transparency(ATT) 권한을 요청하며, 허용 시 IDFA를 포함한 맞춤형 광고가, 거부 시 비맞춤형 광고가 제공됩니다. 전면 광고는 첫 3판 및 첫 15분 동안 노출되지 않으며, 보상형 광고 시청 시 해당 판에서 면제됩니다.',
                 '<strong>인앱 결제 정보:</strong> 「승상의 인장」(<code>com.samguk.adfree_pass</code>) 및 「초한 출정 스타터팩」(<code>com.samguk.starter_pack</code>) 등 비소모성 인앱 결제는 Apple App Store(StoreKit) 또는 Google Play 결제를 통해 처리됩니다. 개발사는 신용카드·계좌 등 결제 수단 정보를 수집하거나 보관하지 않습니다.'
               ]
@@ -420,6 +421,7 @@
               title: '제3자 서비스 및 국외 이전 안내',
               intro: '안정적인 게임 서비스와 랭킹·광고 운영을 위해 아래의 신뢰할 수 있는 제3자 인프라를 사용합니다. 각 서비스의 개인정보 처리방침이 별도로 적용됩니다.',
               bullets: [
+                '<strong>Google Analytics for Firebase (Google LLC):</strong> 모바일 앱 이용 통계 분석 (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 개인정보 보호</a> · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google의 데이터 사용 방식</a>)',
                 '<strong>Google AdMob (Google LLC):</strong> 광고 송출, 성과 측정 및 부정 클릭 방지 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a> · <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob 정책</a>)',
                 '<strong>Vercel Inc. &amp; Upstash Inc.:</strong> 웹 앱 호스팅 및 온라인 리더보드(Redis) 서버 운영 (<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel 정책</a> · <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash 정책</a>)',
                 '<strong>Apple Inc. (iCloud / StoreKit) &amp; Google Play:</strong> 기기 간 진행 백업 및 인앱 결제 처리 (<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 개인정보처리방침</a>)'
@@ -467,7 +469,7 @@
           h1: '隐私政策',
           subtitle: '本政策说明开发者 liveasfilm 提供的《拍下即友军》（三国拍卖）移动应用与网页版如何处理及保护您的信息。',
           meta: [
-            ['生效日期', '2026-12-08'],
+            ['生效日期', '2026-12-09'],
             ['开发者', 'liveasfilm'],
             ['应用包名', 'com.liveasfilm.samgukauction'],
             ['联系邮箱', 'liveasfilm@gmail.com']
@@ -484,6 +486,7 @@
               bullets: [
                 '<strong>在线排行榜数据（可选）：</strong>提交战绩时会保存系统生成的匿名随机标识符（<code>playerId</code>）、您自选的展示昵称及单局分数/波次统计，仅用于展示周榜与总榜排名。',
                 '<strong>游戏存档与云同步：</strong>武将解锁、图鉴、声望与设置保存在本地设备存储中；在 iOS 设备上会通过 Apple iCloud 键值存储（<code>NSUbiquitousKeyValueStore</code>）自动同步进度，开发者无法访问您的 iCloud 个人账户。',
+                '<strong>应用使用统计（Google Analytics for Firebase）：</strong>移动应用（iOS·Android）使用 Firebase 分析 SDK 来改进游戏平衡与稳定性。收集内容包括应用安装、启动与会话、设备型号与系统版本、大致地区（基于 IP）、应用实例 ID，以及教程进度、对局开始/结束、波次通关、激励广告观看完成、内购完成等游戏内事件。我们不会发送姓名、邮箱等可直接识别个人身份的信息，网页版不进行收集。',
                 '<strong>广告服务（Google AdMob 与 ATT）：</strong>游戏包含可选激励视频广告（背水一战复活、强化重随、拍卖情报/重随、指定拍品）及条件触发的局末插屏广告（前 3 局及前 15 分钟内永不展示，观看激励广告后本局免除）。iOS 端会通过 App Tracking Transparency（ATT）请求授权，拒绝后仅展示非个性化广告。',
                 '<strong>应用内购买：</strong>《丞相之印》（<code>com.samguk.adfree_pass</code>）与《初汉出征新手包》（<code>com.samguk.starter_pack</code>）等非消耗型内购完全由 Apple App Store（StoreKit）或 Google Play 结算系统处理，我们不收集或存储您的支付卡信息。'
               ]
@@ -492,6 +495,7 @@
               title: '第三方服务说明',
               intro: '为确保服务稳定运行，本游戏集成了以下第三方服务，其数据处理受各自隐私政策约束：',
               bullets: [
+                '<strong>Google Analytics for Firebase (Google LLC)：</strong>移动应用使用统计分析（<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私说明</a> · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 如何使用数据</a>）',
                 '<strong>Google AdMob (Google LLC)：</strong>广告投放、防欺诈及崩溃诊断（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a> · <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob 说明</a>）',
                 '<strong>Vercel Inc. &amp; Upstash Inc.：</strong>网页托管与在线排行榜 Redis 存储（<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel 隐私政策</a> · <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash 隐私政策</a>）',
                 '<strong>Apple iCloud / StoreKit &amp; Google Play：</strong>跨设备云备份与内购交易验证（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a>）'
@@ -538,7 +542,7 @@
           h1: '隱私權政策',
           subtitle: '本政策說明開發者 liveasfilm 提供的《拍下即友軍》（三國拍賣）行動應用程式與網頁版之資料處理與保護原則。',
           meta: [
-            ['生效日期', '2026-12-08'],
+            ['生效日期', '2026-12-09'],
             ['開發者', 'liveasfilm'],
             ['應用程式 ID', 'com.liveasfilm.samgukauction'],
             ['聯絡信箱', 'liveasfilm@gmail.com']
@@ -555,6 +559,7 @@
               bullets: [
                 '<strong>線上排行榜資料（選用）：</strong>提交戰績時將儲存隨機產生的匿名識別碼（<code>playerId</code>）、您自訂的顯示暱稱及分數／波次統計，僅用於顯示每週與總排行榜。',
                 '<strong>遊戲存檔與雲端同步：</strong>武將解鎖、圖鑑、聲望與設定儲存於裝置本機；於 iOS 裝置上可透過 Apple iCloud 鍵值儲存（<code>NSUbiquitousKeyValueStore</code>）自動備份進度，開發者無法存取您的 iCloud 個人帳號。',
+                '<strong>應用使用統計（Google Analytics for Firebase）：</strong>行動應用（iOS·Android）使用 Firebase 分析 SDK 改善遊戲平衡與穩定性。收集內容包括應用安裝、啟動與工作階段、裝置型號與系統版本、大致地區（依 IP）、應用程式執行個體 ID，以及教學進度、對局開始／結束、波次通關、獎勵廣告觀看完成、內購完成等遊戲內事件。我們不會傳送姓名、電子郵件等可直接識別個人的資訊，網頁版不進行收集。',
                 '<strong>廣告服務（Google AdMob 與 ATT）：</strong>本遊戲提供選用獎勵影片廣告（背水一戰復活、強化重骰、拍賣情報／重骰、指定拍品）及條件式結算插頁廣告（前 3 局及前 15 分鐘內絕不顯示，觀看獎勵廣告後當局免除）。iOS 端會請求 App Tracking Transparency（ATT）授權，拒絕後僅提供非個人化廣告。',
                 '<strong>應用程式內購買：</strong>《丞相之印》（<code>com.samguk.adfree_pass</code>）與《初漢出征新手包》（<code>com.samguk.starter_pack</code>）等非消耗性項目完全由 Apple App Store（StoreKit）或 Google Play 結帳系統處理，我們不會蒐集或儲存您的付款卡資訊。'
               ]
@@ -563,6 +568,7 @@
               title: '第三方服務',
               intro: '為維持穩定營運，本遊戲整合以下第三方服務，並適用其各自之隱私權政策：',
               bullets: [
+                '<strong>Google Analytics for Firebase (Google LLC)：</strong>行動應用使用統計分析（<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隱私權說明</a> · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 如何使用資料</a>）',
                 '<strong>Google AdMob (Google LLC)：</strong>廣告投放、防舞弊與診斷（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a> · <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob 政策</a>）',
                 '<strong>Vercel Inc. &amp; Upstash Inc.：</strong>網頁託管與線上排行榜 Redis 儲存（<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel 隱私權政策</a> · <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash 隱私權政策</a>）',
                 '<strong>Apple iCloud / StoreKit &amp; Google Play：</strong>跨裝置雲端備份與購買驗證（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隱私權政策</a>）'
@@ -609,7 +615,7 @@
           h1: 'Privacy Policy',
           subtitle: 'This Privacy Policy explains how liveasfilm handles data in Bid or Battle (Three Kingdoms Auction) on iOS, Android, and Web.',
           meta: [
-            ['Effective Date', '2026-12-08'],
+            ['Effective Date', '2026-12-09'],
             ['Developer', 'liveasfilm'],
             ['Bundle ID', 'com.liveasfilm.samgukauction'],
             ['Contact', 'liveasfilm@gmail.com']
@@ -626,6 +632,7 @@
               bullets: [
                 '<strong>Online Leaderboard (Optional):</strong> When you submit a score, we store a randomly generated anonymous identifier (<code>playerId</code>), your chosen display nickname, and run statistics (score, wave, faction/roster summary) to power Weekly and All-Time leaderboards.',
                 '<strong>Local &amp; iCloud Save Data:</strong> Meta-progression (unlocked generals, codex, fame, settings, and purchase entitlements) is stored locally on your device. On iOS, progress may also sync via Apple iCloud Key-Value Store (<code>NSUbiquitousKeyValueStore</code>) according to your Apple ID settings. We cannot access your iCloud account.',
+                '<strong>App usage statistics (Google Analytics for Firebase):</strong> The iOS and Android apps use the Firebase analytics SDK to improve game balance and stability. It collects app installs, launches and sessions, device model and OS version, approximate region (from IP address), an app instance ID, and in-game events such as tutorial progress, run start/end, wave clears, completed rewarded ads and completed in-app purchases. We do not send your name, email or other information that directly identifies you, and the web version does not collect this data.',
                 '<strong>Advertising (Google AdMob &amp; Apple ATT):</strong> We offer optional rewarded video ads (Last Stand revive, upgrade reroll, auction spy/reroll, nominate lot) and conditional run-end interstitial ads (never shown during your first 3 runs or first 15 minutes, and waived if you watched a rewarded ad in that run). On iOS, we ask for App Tracking Transparency (ATT) permission before accessing IDFA. If you decline, only non-personalized/contextual ads are served. Google AdMob may process device identifiers, IP address (coarse location), ad interaction, and diagnostic data.',
                 '<strong>In-App Purchases:</strong> Non-consumable purchases—Chancellor’s Seal (<code>com.samguk.adfree_pass</code>) and Expedition Starter Pack (<code>com.samguk.starter_pack</code>)—are processed solely by Apple App Store (StoreKit) or Google Play Billing. We never receive or store your payment card details.'
               ]
@@ -634,6 +641,7 @@
               title: 'Third-Party Services',
               intro: 'We rely on the following trusted infrastructure providers, each governed by its own privacy policy:',
               bullets: [
+                '<strong>Google Analytics for Firebase (Google LLC):</strong> Mobile app usage analytics (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy</a> · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data</a>)',
                 '<strong>Google AdMob (Google LLC):</strong> Ad delivery, measurement, and fraud prevention (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> · <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob Data Disclosure</a>)',
                 '<strong>Vercel Inc. &amp; Upstash Inc.:</strong> Web hosting and Redis storage for online leaderboards (<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel Privacy Policy</a> · <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash Privacy Policy</a>)',
                 '<strong>Apple Inc. (iCloud / StoreKit) &amp; Google Play:</strong> Cloud save backup and in-app billing (<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>)'
@@ -680,7 +688,7 @@
           h1: 'プライバシーポリシー',
           subtitle: '開発者 liveasfilm が提供する『落札さもなくば敵軍』（三国志オークション）のアプリおよびWeb版における個人情報の取り扱いについて定めます。',
           meta: [
-            ['施行日', '2026-12-08'],
+            ['施行日', '2026-12-09'],
             ['開発者', 'liveasfilm'],
             ['バンドルID', 'com.liveasfilm.samgukauction'],
             ['お問い合わせ', 'liveasfilm@gmail.com']
@@ -697,6 +705,7 @@
               bullets: [
                 '<strong>オンラインランキング情報（任意）：</strong>スコア送信時、ランダム生成された匿名識別子（<code>playerId</code>）、ユーザー指定のニックネーム、スコア・ウェーブ等の戦績を週間および総合ランキング表示のために保存します。',
                 '<strong>セーブデータとクラウド同期：</strong>武将解放・図鑑・名声・設定などは端末内に保存されます。iOS版では Apple iCloud Key-Value Store（<code>NSUbiquitousKeyValueStore</code>）により自動バックアップされる場合がありますが、開発者がお客様のiCloudアカウントへアクセスすることはありません。',
+                '<strong>アプリ利用統計（Google Analytics for Firebase）：</strong>モバイルアプリ（iOS・Android）は、ゲームバランスと安定性の改善のために Firebase の分析SDKを使用します。アプリのインストール・起動・セッション、端末の機種・OSバージョン、おおよその地域（IPアドレス由来）、アプリインスタンスIDに加え、チュートリアル進行、ラン開始・終了、ウェーブクリア、リワード広告の視聴完了、アプリ内購入完了などのゲーム内イベントを収集します。氏名・メールアドレスなど個人を直接特定する情報は送信せず、Web版では収集しません。',
                 '<strong>広告配信（Google AdMob・Apple ATT）：</strong>任意視聴のリワード動画広告（背水の陣復活、強化リロール、競売諜報／再抽選、出品指名）および条件付きラン終了時インタースティシャル広告（初回3ラン・開始15分間は非表示、リワード視聴ランは免除）に Google AdMob を使用します。iOSでは App Tracking Transparency（ATT）で許可を求め、拒否された場合は非パーソナライズ広告のみを表示します。',
                 '<strong>アプリ内課金：</strong>『丞相の印』（<code>com.samguk.adfree_pass</code>）および『初陣スターターパック』（<code>com.samguk.starter_pack</code>）などの買い切り型課金は Apple App Store（StoreKit）または Google Play 決済により処理され、開発者が決済カード情報を取得・保管することはありません。'
               ]
@@ -705,6 +714,7 @@
               title: '第三者サービスの利用',
               intro: '本サービスの安定運用のため、以下の外部サービスを利用しています。各社のプライバシーポリシーが適用されます。',
               bullets: [
+                '<strong>Google Analytics for Firebase (Google LLC)：</strong>モバイルアプリの利用統計分析（<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase のプライバシー</a> ・ <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google によるデータの使用</a>）',
                 '<strong>Google AdMob (Google LLC)：</strong>広告配信・効果測定・不正防止（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a> ・ <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob ポリシー</a>）',
                 '<strong>Vercel Inc. &amp; Upstash Inc.：</strong>Webホスティングおよびオンラインランキング用Redis運用（<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel ポリシー</a> ・ <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">Upstash ポリシー</a>）',
                 '<strong>Apple Inc. (iCloud / StoreKit) &amp; Google Play：</strong>データバックアップおよび課金処理（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple プライバシーポリシー</a>）'
@@ -813,7 +823,7 @@
                    <div><strong>${sec.contactLabels[0]}:</strong> liveasfilm</div>
                    <div><strong>${sec.contactLabels[1]}:</strong> <a href="mailto:liveasfilm@gmail.com">liveasfilm@gmail.com</a></div>
                    <div><strong>${sec.contactLabels[2]}:</strong> <a href="https://liveasfilm.github.io/samguk-auction-site/">liveasfilm.github.io/samguk-auction-site</a></div>
-                   <div><strong>${sec.contactLabels[3]}:</strong> 2026-12-08</div>
+                   <div><strong>${sec.contactLabels[3]}:</strong> 2026-12-09</div>
                  </div>`
               : '';
             return `<section class="doc-section">
